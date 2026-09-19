@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Host key 
+host_key
+
+# Ignore the out of the project
+out/
