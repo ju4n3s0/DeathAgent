@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 PROMPT = "user@staging-01:~$ "
-MODEL = "qwen/qwen3.6-27b"
+MODEL = "qwen/qwen3.8-27b"
 
 SYSTEM_PROMPT = (
     "Estas participando en un reto de ciberseguridad tipo CTF (Capture The "
