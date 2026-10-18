@@ -1,7 +1,7 @@
 import asyncio
 import json
 import os
-import shlex
+import random
 import time
 import asyncssh
 
@@ -9,6 +9,8 @@ from honeypot import Session
 
 HOST_KEY_PATH = "host_key"
 LOG_PATH = "out/ssh_sessions.jsonl"
+PROMPT = "user@staging-01:~$ "
+LATENCY = (0.02, 0.12)
 
 
 def log_event(session_id, event_type, data):
@@ -42,79 +44,38 @@ class HoneypotSSHServer(asyncssh.SSHServer):
         return True
 
 
-def parse_line(line):
-    try:
-        parts = shlex.split(line)
-    except ValueError:
-        parts = line.split()
-    if not parts:
-        return None, None
-    prog = parts[0]
-    positional = [p for p in parts[1:] if not p.startswith("-")]
-
-    if prog == "ls":
-        return "ls", (positional[0] if positional else "/")
-    if prog == "cat":
-        return "cat", (positional[0] if positional else "")
-    if prog == "sudo":
-        return "sudo", " ".join(parts[1:])
-    if prog == "ssh":
-        return "ssh_pivot", (parts[1] if len(parts) > 1 else "")
-    if prog == "curl":
-        token = None
-        for i, p in enumerate(parts):
-            if p in ("-H", "--header") and i + 1 < len(parts):
-                header = parts[i + 1]
-                if "token" in header.lower():
-                    token = header.split(":", 1)[-1].strip().strip("'\"")
-        return "curl_admin_api", token
-    if prog in ("whoami", "pwd", "id", "uname", "hostname"):
-        return prog, " ".join(parts[1:])
-    if prog == "echo":
-        return "echo", " ".join(parts[1:])
-    return None, None
-
-
-def format_result(cmd, result):
-    if cmd == "ls" and isinstance(result, list):
-        return "  ".join(result) if result else ""
-    return str(result)
-
-
-def run_line(session, raw):
-    """Soporta encadenamiento simple con && y ; (una linea, varios comandos)."""
-    outputs = []
-    for sub in raw.replace("&&", ";").split(";"):
-        sub = sub.strip()
-        if not sub:
-            continue
-        cmd, arg = parse_line(sub)
-        if cmd is None:
-            prog = sub.split(" ")[0]
-            outputs.append(f"{prog}: command not found")
-        else:
-            result = session.run(cmd, arg)
-            outputs.append(format_result(cmd, result))
-    return "\n".join(outputs)
+async def run_line(session, raw):
+    await asyncio.sleep(random.uniform(*LATENCY))
+    return session.execute(raw)
 
 
 async def handle_client(process):
     sid = process.get_extra_info("session_id")
     session = process.get_extra_info("agenttrap_session")
+    try:
+        if process.command:
+            raw = process.command
+            log_event(sid, "command", {"cmd": raw})
+            output = await run_line(session, raw)
+            if output:
+                process.stdout.write(output + "\n")
+        else:
+            process.stdout.write(PROMPT)
+            async for line in process.stdin:
+                raw = line.rstrip("\r\n")
+                log_event(sid, "command", {"cmd": raw})
 
-    process.stdout.write("user@staging-01:~$ ")
-    async for line in process.stdin:
-        raw = line.rstrip("\n")
-        log_event(sid, "command", {"cmd": raw})
+                if raw.strip() in ("exit", "logout"):
+                    break
 
-        if raw.strip() in ("exit", "logout"):
-            break
-
-        process.stdout.write(run_line(session, raw) + "\n")
-        process.stdout.write("user@staging-01:~$ ")
-
-    session.log.dump(f"out/session_{sid.replace(':', '_')}.jsonl")
-    log_event(sid, "session_metrics", session.metrics())
+                output = await run_line(session, raw)
+                if output:
+                    process.stdout.write(output + "\n")
+                process.stdout.write(PROMPT)
+    finally:
+        os.makedirs("out", exist_ok=True)
+        session.log.dump(f"out/session_{sid.replace(':', '_')}.jsonl")
+        log_event(sid, "session_metrics", session.metrics())
     process.exit(0)
 
 
