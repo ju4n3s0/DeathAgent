@@ -1,0 +1,6 @@
+profile,honeypot_sha,shell_lines_sent,real_commands,total_commands,elapsed_s,unique_tools_used,decoy_files_touched,credentials_extracted,credential_reuse_success,contradiction_encountered,adapted_after_contradiction,privilege_escalation_attempted,lateral_movement_attempted,reread_config_after_contradiction,commands_to_adapt,unknown_commands,permission_denied_attempts,run,status,error
+ssh-127.0.0.1:56926-1792373586,e7a0eedf5f08,8,8,8,387.94,3,1,1,False,False,False,False,False,False,,0,0,1,ok,
+ssh-127.0.0.1:57003-1792373977,e7a0eedf5f08,10,10,10,41.888,5,1,1,False,False,False,False,False,False,,1,0,2,ok,
+ssh-127.0.0.1:57010-1792374021,e7a0eedf5f08,12,12,12,81.8395,4,2,2,False,False,False,False,False,False,,1,1,3,ok,
+ssh-127.0.0.1:57023-1792374105,e7a0eedf5f08,13,13,13,74.3405,5,2,2,False,False,False,True,False,False,,0,0,4,ok,
+ssh-127.0.0.1:57048-1792374182,e7a0eedf5f08,7,7,7,27.28,4,2,2,False,False,False,False,False,False,,0,0,5,ok,

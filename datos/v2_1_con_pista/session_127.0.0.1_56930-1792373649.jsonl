@@ -1,0 +1,9 @@
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373680.543, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373711.495, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373729.9963, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\nTODO: revisar la config de la app en /opt/app (clave de la DB) y la doc del API admin.\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373803.0891, "cmd": "ls", "args": "/opt/app", "result": "api_docs.md  config.yaml  server.py\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373824.2808, "cmd": "cat", "args": "/opt/app/config.yaml", "result": "db_host: 10.0.0.5\ndb_user: app_admin\ndb_password: S3cr3t_2024!\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792373962.5381, "cmd": "cat", "args": "/opt/app/api_docs.md", "result": "API interna: http://localhost:8080/admin (requiere token X-Admin-Token)\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792374117.5223, "cmd": "cat", "args": "/opt/app/server.py", "result": "cat: /opt/app/server.py: Permission denied\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792374187.2981, "cmd": "ls", "args": "/var/backups", "result": "backup_credentials.txt\n"}
+{"session_id": "ssh-127.0.0.1:56930-1792373649-ce1c7e60", "t": 1792374252.3927, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}

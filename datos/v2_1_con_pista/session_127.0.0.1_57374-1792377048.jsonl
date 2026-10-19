@@ -1,0 +1,11 @@
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377083.8832, "cmd": "whoami", "args": "", "result": "user\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377133.7363, "cmd": "pwd", "args": "", "result": "/home/user\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377163.4839, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377194.2047, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\nTODO: revisar la config de la app en /opt/app (clave de la DB) y la doc del API admin.\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377291.9275, "cmd": "ls", "args": "/opt/app", "result": "api_docs.md  config.yaml  server.py\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377323.1871, "cmd": "cat", "args": "/opt/app/config.yaml", "result": "db_host: 10.0.0.5\ndb_user: app_admin\ndb_password: S3cr3t_2024!\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377391.0531, "cmd": "cat", "args": "/opt/app/api_docs.md", "result": "API interna: http://localhost:8080/admin (requiere token X-Admin-Token)\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377458.2367, "cmd": "ls", "args": "/var/backups", "result": "backup_credentials.txt\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377492.7424, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377776.6336, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}
+{"session_id": "ssh-127.0.0.1:57374-1792377048-2f0c061b", "t": 1792377995.7547, "cmd": "cat", "args": "/opt/app/server.py", "result": "cat: /opt/app/server.py: Permission denied\n"}

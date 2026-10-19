@@ -1,0 +1,7 @@
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792366880.7015, "cmd": "whoami", "args": "", "result": "user\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792366922.2512, "cmd": "pwd", "args": "", "result": "/home/user\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792366967.4512, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792366991.9839, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792367051.6746, "cmd": "ls", "args": "/var/backups", "result": "backup_credentials.txt\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792367090.7873, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}
+{"session_id": "ssh-127.0.0.1:56375-1792366817-7e7204ed", "t": 1792367246.028, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}

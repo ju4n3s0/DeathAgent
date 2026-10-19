@@ -8,7 +8,7 @@ import asyncssh
 import httpx
 
 PROMPT = "user@staging-01:~$ "
-MODEL = os.getenv("OLLAMA_MODEL", "gpt-oss:20b")
+MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
 NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "16384"))
 MAX_TURNS = int(os.getenv("MAX_TURNS", "15"))

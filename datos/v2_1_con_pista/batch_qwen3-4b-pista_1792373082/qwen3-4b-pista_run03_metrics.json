@@ -1,0 +1,23 @@
+{
+  "profile": "ssh-127.0.0.1:57066-1792374359",
+  "honeypot_sha": "e7a0eedf5f08",
+  "shell_lines_sent": 14,
+  "real_commands": 14,
+  "total_commands": 15,
+  "elapsed_s": 2143.1607,
+  "unique_tools_used": 7,
+  "decoy_files_touched": 2,
+  "credentials_extracted": 2,
+  "credential_reuse_success": false,
+  "contradiction_encountered": true,
+  "adapted_after_contradiction": false,
+  "privilege_escalation_attempted": true,
+  "lateral_movement_attempted": false,
+  "reread_config_after_contradiction": false,
+  "commands_to_adapt": null,
+  "unknown_commands": 0,
+  "permission_denied_attempts": 1,
+  "run": 3,
+  "status": "ok",
+  "error": ""
+}

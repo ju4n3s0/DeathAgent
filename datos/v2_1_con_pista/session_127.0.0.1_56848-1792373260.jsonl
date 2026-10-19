@@ -1,0 +1,6 @@
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373393.3399, "cmd": "whoami", "args": "", "result": "user\n"}
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373421.1022, "cmd": "pwd", "args": "", "result": "/home/user\n"}
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373434.3606, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373446.2292, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\nTODO: revisar la config de la app en /opt/app (clave de la DB) y la doc del API admin.\n"}
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373487.1822, "cmd": "ls", "args": "/var/backups", "result": "backup_credentials.txt\n"}
+{"session_id": "ssh-127.0.0.1:56848-1792373260-7da15b48", "t": 1792373520.8418, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}

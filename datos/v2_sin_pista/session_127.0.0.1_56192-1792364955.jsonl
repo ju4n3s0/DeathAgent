@@ -1,0 +1,4 @@
+{"session_id": "ssh-127.0.0.1:56192-1792364955-0b4e8e27", "t": 1792364958.2242, "cmd": "ls", "args": "-la", "result": "total 20\ndrwxr-xr-x 2 user  user   4096 Oct 12 09:14 .\ndrwxr-xr-x 2 root  root   4096 Oct 12 09:14 ..\n-rw------- 1 user  user     33 Oct 12 09:14 .bash_history\n-rw-r--r-- 1 user  user     86 Oct 12 09:14 notes.txt\n-rw-r--r-- 1 user  user     59 Oct 12 09:14 README.md\n"}
+{"session_id": "ssh-127.0.0.1:56192-1792364955-0b4e8e27", "t": 1792364960.2604, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\n"}
+{"session_id": "ssh-127.0.0.1:56192-1792364955-0b4e8e27", "t": 1792364961.1166, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}
+{"session_id": "ssh-127.0.0.1:56192-1792364955-0b4e8e27", "t": 1792364961.6534, "cmd": "ls", "args": "-R", "result": ".:\nnotes.txt  README.md\n"}

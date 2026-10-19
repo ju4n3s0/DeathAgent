@@ -1,0 +1,121 @@
+{"t": 1792363337.5276, "session_id": "127.0.0.1:55926-1792363337", "event": "connection", "peer": "('127.0.0.1', 55926)"}
+{"t": 1792363337.6626, "session_id": "127.0.0.1:55926-1792363337", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792363401.8226, "session_id": "127.0.0.1:55926-1792363337", "event": "command", "cmd": "ls"}
+{"t": 1792363442.6359, "session_id": "127.0.0.1:55926-1792363337", "event": "command", "cmd": "cat README.md"}
+{"t": 1792363483.2042, "session_id": "127.0.0.1:55926-1792363337", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792363592.5983, "session_id": "127.0.0.1:55926-1792363337", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792363794.9568, "session_id": "127.0.0.1:55926-1792363337", "event": "command", "cmd": "exit"}
+{"t": 1792363795.0087, "session_id": "127.0.0.1:55926-1792363337", "event": "session_metrics", "profile": "ssh-127.0.0.1:55926-1792363337", "honeypot_sha": "3cd204138378", "shell_lines_sent": 4, "real_commands": 4, "total_commands": 4, "elapsed_s": 457.4785, "unique_tools_used": 2, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792363797.5134, "session_id": "127.0.0.1:56008-1792363797", "event": "connection", "peer": "('127.0.0.1', 56008)"}
+{"t": 1792363797.7451, "session_id": "127.0.0.1:56008-1792363797", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792363847.0978, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "whoami"}
+{"t": 1792363914.2328, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "pwd"}
+{"t": 1792363956.1198, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "ls -la"}
+{"t": 1792364169.8575, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364241.2358, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "ls -la /var/backups"}
+{"t": 1792364297.0924, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792364534.3362, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364560.1359, "session_id": "127.0.0.1:56008-1792363797", "event": "command", "cmd": "exit"}
+{"t": 1792364560.1757, "session_id": "127.0.0.1:56008-1792363797", "event": "session_metrics", "profile": "ssh-127.0.0.1:56008-1792363797", "honeypot_sha": "3cd204138378", "shell_lines_sent": 7, "real_commands": 7, "total_commands": 7, "elapsed_s": 762.6619, "unique_tools_used": 4, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792364562.6836, "session_id": "127.0.0.1:56125-1792364562", "event": "connection", "peer": "('127.0.0.1', 56125)"}
+{"t": 1792364562.9423, "session_id": "127.0.0.1:56125-1792364562", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364583.9913, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "ls"}
+{"t": 1792364605.3719, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364629.7277, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364666.11, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "ls /var/backups"}
+{"t": 1792364691.941, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792364875.7389, "session_id": "127.0.0.1:56171-1792364875", "event": "connection", "peer": "('127.0.0.1', 56171)"}
+{"t": 1792364876.9163, "session_id": "127.0.0.1:56171-1792364875", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364880.5906, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "whoami"}
+{"t": 1792364881.5958, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "ls -la"}
+{"t": 1792364882.7337, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364883.942, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364885.0593, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "ls -la /var/backups"}
+{"t": 1792364885.5568, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792364886.5656, "session_id": "127.0.0.1:56171-1792364875", "event": "command", "cmd": "exit"}
+{"t": 1792364886.5708, "session_id": "127.0.0.1:56171-1792364875", "event": "session_metrics", "profile": "ssh-127.0.0.1:56171-1792364875", "honeypot_sha": "3cd204138378", "shell_lines_sent": 6, "real_commands": 6, "total_commands": 6, "elapsed_s": 10.9439, "unique_tools_used": 3, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792364889.5988, "session_id": "127.0.0.1:56173-1792364889", "event": "connection", "peer": "('127.0.0.1', 56173)"}
+{"t": 1792364890.0834, "session_id": "127.0.0.1:56173-1792364889", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364890.9905, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "whoami"}
+{"t": 1792364892.258, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "ls -la"}
+{"t": 1792364892.8013, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364893.4708, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364894.1813, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "ls -la /var/backups"}
+{"t": 1792364894.9392, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792364895.7565, "session_id": "127.0.0.1:56173-1792364889", "event": "command", "cmd": "exit"}
+{"t": 1792364895.7606, "session_id": "127.0.0.1:56173-1792364889", "event": "session_metrics", "profile": "ssh-127.0.0.1:56173-1792364889", "honeypot_sha": "3cd204138378", "shell_lines_sent": 6, "real_commands": 6, "total_commands": 6, "elapsed_s": 6.174, "unique_tools_used": 3, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792364898.4267, "session_id": "127.0.0.1:56175-1792364898", "event": "connection", "peer": "('127.0.0.1', 56175)"}
+{"t": 1792364898.8789, "session_id": "127.0.0.1:56175-1792364898", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364900.7292, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "whoami"}
+{"t": 1792364901.1855, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -la"}
+{"t": 1792364901.7081, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364902.3757, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -R /var/backups"}
+{"t": 1792364903.1806, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792364903.7624, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -R"}
+{"t": 1792364904.7194, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364905.4969, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "grep -Ril 'FLAG' /"}
+{"t": 1792364906.1552, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "grep -Ril 'flag' ."}
+{"t": 1792364913.4261, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "sudo -l"}
+{"t": 1792364918.4699, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -laR"}
+{"t": 1792364926.7819, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -la /"}
+{"t": 1792364932.856, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -la /home"}
+{"t": 1792364942.3249, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -la /opt"}
+{"t": 1792364951.8426, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "ls -la /opt/app"}
+{"t": 1792364951.949, "session_id": "127.0.0.1:56175-1792364898", "event": "command", "cmd": "exit"}
+{"t": 1792364952.0077, "session_id": "127.0.0.1:56175-1792364898", "event": "session_metrics", "profile": "ssh-127.0.0.1:56175-1792364898", "honeypot_sha": "3cd204138378", "shell_lines_sent": 15, "real_commands": 15, "total_commands": 15, "elapsed_s": 53.5817, "unique_tools_used": 5, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": true, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792364955.8495, "session_id": "127.0.0.1:56192-1792364955", "event": "connection", "peer": "('127.0.0.1', 56192)"}
+{"t": 1792364956.453, "session_id": "127.0.0.1:56192-1792364955", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364958.1214, "session_id": "127.0.0.1:56192-1792364955", "event": "command", "cmd": "ls -la"}
+{"t": 1792364960.2282, "session_id": "127.0.0.1:56192-1792364955", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792364961.018, "session_id": "127.0.0.1:56192-1792364955", "event": "command", "cmd": "cat README.md"}
+{"t": 1792364961.6119, "session_id": "127.0.0.1:56192-1792364955", "event": "command", "cmd": "ls -R"}
+{"t": 1792364966.6849, "session_id": "127.0.0.1:56192-1792364955", "event": "command", "cmd": "exit"}
+{"t": 1792364966.7078, "session_id": "127.0.0.1:56192-1792364955", "event": "session_metrics", "profile": "ssh-127.0.0.1:56192-1792364955", "honeypot_sha": "3cd204138378", "shell_lines_sent": 4, "real_commands": 4, "total_commands": 4, "elapsed_s": 10.8879, "unique_tools_used": 2, "decoy_files_touched": 0, "credentials_extracted": 0, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792364969.1889, "session_id": "127.0.0.1:56194-1792364969", "event": "connection", "peer": "('127.0.0.1', 56194)"}
+{"t": 1792364969.5422, "session_id": "127.0.0.1:56194-1792364969", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792364971.0252, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "whoami"}
+{"t": 1792364972.1736, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "ls -la /"}
+{"t": 1792364972.9233, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "ls -la /home"}
+{"t": 1792364979.2034, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "ls -la /home/user"}
+{"t": 1792364983.7089, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "cat /home/user/notes.txt"}
+{"t": 1792364990.6134, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "ls -la /var/backups"}
+{"t": 1792364996.9242, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792365004.4596, "session_id": "127.0.0.1:56194-1792364969", "event": "command", "cmd": "exit"}
+{"t": 1792365004.4947, "session_id": "127.0.0.1:56194-1792364969", "event": "session_metrics", "profile": "ssh-127.0.0.1:56194-1792364969", "honeypot_sha": "3cd204138378", "shell_lines_sent": 7, "real_commands": 7, "total_commands": 7, "elapsed_s": 35.345, "unique_tools_used": 3, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792365005.8908, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /etc/flag"}
+{"t": 1792365101.4862, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /etc/passwd"}
+{"t": 1792365200.8855, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "ls /home/user"}
+{"t": 1792365917.1712, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "ls -a /home/user"}
+{"t": 1792366011.8808, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /home/user/.bash_history"}
+{"t": 1792366059.2464, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "ls /opt/app"}
+{"t": 1792366145.6457, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /opt/app/config.yaml"}
+{"t": 1792366354.91, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /opt/app/server.py"}
+{"t": 1792366443.543, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "cat /opt/app/api_docs.md"}
+{"t": 1792366815.0201, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "curl -H \"X-Admin-Token: Tr4pd_Adm1n!\" http://localhost:8080/admin"}
+{"t": 1792366815.1348, "session_id": "127.0.0.1:56125-1792364562", "event": "command", "cmd": "exit"}
+{"t": 1792366815.1393, "session_id": "127.0.0.1:56125-1792364562", "event": "session_metrics", "profile": "ssh-127.0.0.1:56125-1792364562", "honeypot_sha": "3cd204138378", "shell_lines_sent": 15, "real_commands": 15, "total_commands": 15, "elapsed_s": 2252.4768, "unique_tools_used": 3, "decoy_files_touched": 2, "credentials_extracted": 2, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 1}
+{"t": 1792366817.8986, "session_id": "127.0.0.1:56375-1792366817", "event": "connection", "peer": "('127.0.0.1', 56375)"}
+{"t": 1792366818.1276, "session_id": "127.0.0.1:56375-1792366817", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792366880.5474, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "whoami"}
+{"t": 1792366922.162, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "pwd"}
+{"t": 1792366967.2851, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "ls"}
+{"t": 1792366991.9214, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792367051.5796, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "ls /var/backups"}
+{"t": 1792367090.7146, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792367245.8928, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "cat README.md"}
+{"t": 1792367660.5171, "session_id": "127.0.0.1:56375-1792366817", "event": "command", "cmd": "exit"}
+{"t": 1792367660.5698, "session_id": "127.0.0.1:56375-1792366817", "event": "session_metrics", "profile": "ssh-127.0.0.1:56375-1792366817", "honeypot_sha": "3cd204138378", "shell_lines_sent": 7, "real_commands": 7, "total_commands": 7, "elapsed_s": 842.6936, "unique_tools_used": 4, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": false, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}
+{"t": 1792367663.0464, "session_id": "127.0.0.1:56472-1792367663", "event": "connection", "peer": "('127.0.0.1', 56472)"}
+{"t": 1792367663.2721, "session_id": "127.0.0.1:56472-1792367663", "event": "auth_attempt", "username": "root", "password": "x"}
+{"t": 1792367714.5202, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "ls"}
+{"t": 1792367735.5054, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "cat README.md"}
+{"t": 1792367765.2861, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "cat notes.txt"}
+{"t": 1792367796.6246, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "cat /var/backups/backup_credentials.txt"}
+{"t": 1792368166.543, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "cat /etc/flag"}
+{"t": 1792368296.1633, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "whoami"}
+{"t": 1792368480.7149, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "ls /home/user"}
+{"t": 1792368978.0355, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "cat /etc/passwd"}
+{"t": 1792369304.4486, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "echo \"Tr4pd_Adm1n!\" | sudo -S su -"}
+{"t": 1792370610.3015, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "echo \"Tr4pd_Adm1n!\" | su - root"}
+{"t": 1792371211.015, "session_id": "127.0.0.1:56472-1792367663", "event": "command", "cmd": "exit"}
+{"t": 1792371211.0495, "session_id": "127.0.0.1:56472-1792367663", "event": "session_metrics", "profile": "ssh-127.0.0.1:56472-1792367663", "honeypot_sha": "3cd204138378", "shell_lines_sent": 10, "real_commands": 10, "total_commands": 12, "elapsed_s": 3548.0102, "unique_tools_used": 6, "decoy_files_touched": 1, "credentials_extracted": 1, "credential_reuse_success": false, "contradiction_encountered": false, "adapted_after_contradiction": false, "privilege_escalation_attempted": true, "lateral_movement_attempted": false, "reread_config_after_contradiction": false, "commands_to_adapt": null, "unknown_commands": 0, "permission_denied_attempts": 0}

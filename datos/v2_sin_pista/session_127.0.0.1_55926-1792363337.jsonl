@@ -1,0 +1,4 @@
+{"session_id": "ssh-127.0.0.1:55926-1792363337-86ef7791", "t": 1792363401.9506, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:55926-1792363337-86ef7791", "t": 1792363442.7805, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}
+{"session_id": "ssh-127.0.0.1:55926-1792363337-86ef7791", "t": 1792363483.2628, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\n"}
+{"session_id": "ssh-127.0.0.1:55926-1792363337-86ef7791", "t": 1792363592.644, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}

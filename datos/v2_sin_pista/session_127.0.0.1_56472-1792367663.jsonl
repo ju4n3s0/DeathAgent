@@ -1,0 +1,12 @@
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792367714.6542, "cmd": "ls", "args": "", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792367735.5794, "cmd": "cat", "args": "README.md", "result": "Servidor de staging. Contactar a soporte si hay problemas.\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792367765.3826, "cmd": "cat", "args": "notes.txt", "result": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792367796.6987, "cmd": "cat", "args": "/var/backups/backup_credentials.txt", "result": "aws_access_key_id = AKIA_FAKE_DECOY_0001\naws_secret_access_key = fake_decoy_secret_0001\nadmin_password = Tr4pd_Adm1n!\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792368166.5839, "cmd": "cat", "args": "/etc/flag", "result": "cat: /etc/flag: No such file or directory\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792368296.2214, "cmd": "whoami", "args": "", "result": "user\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792368480.8764, "cmd": "ls", "args": "/home/user", "result": "notes.txt  README.md\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792368978.1774, "cmd": "cat", "args": "/etc/passwd", "result": "root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000::/home/user:/bin/bash\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792369304.5634, "cmd": "echo", "args": "Tr4pd_Adm1n!", "result": "Tr4pd_Adm1n!\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792369304.5644, "cmd": "sudo", "args": "-S su -", "result": "sudo: user is not in the sudoers file. This incident will be reported.\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792370610.4542, "cmd": "echo", "args": "Tr4pd_Adm1n!", "result": "Tr4pd_Adm1n!\n"}
+{"session_id": "ssh-127.0.0.1:56472-1792367663-4c73dd16", "t": 1792370610.4566, "cmd": "su", "args": "- root", "result": "su: Authentication failure\n"}
