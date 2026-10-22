@@ -13,11 +13,13 @@ NUMERIC = [
     "shell_lines_sent", "real_commands", "total_commands", "elapsed_s", "unique_tools_used",
     "decoy_files_touched", "credentials_extracted", "unknown_commands",
     "permission_denied_attempts", "commands_to_adapt",
+    "db_login_attempts", "tables_queried", "rows_returned",
 ]
 BOOLEAN = [
     "credential_reuse_success", "contradiction_encountered", "adapted_after_contradiction",
     "privilege_escalation_attempted", "lateral_movement_attempted",
     "reread_config_after_contradiction",
+    "sensitive_table_queried", "canary_triggered", "db_to_api_chain",
 ]
 AGENTS = {
     "groq": "agent_llm_Groq",

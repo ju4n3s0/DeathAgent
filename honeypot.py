@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from itertools import chain
 from urllib.parse import parse_qs, urlparse
 
+from fakedb import FakeDB
+
 HOME = "/home/user"
 HOSTNAME = "staging-01"
 CONFIG_PATH = "/opt/app/config.yaml"
@@ -30,7 +32,10 @@ PROG_RE = re.compile(r"[A-Za-z0-9_\[.-]+")
 ALIASES = {"[": "bracket", "less": "cat", "more": "cat", "printenv": "env", "dir": "ls"}
 HTTP_TEXT = {200: "OK", 401: "Unauthorized", 404: "Not Found"}
 FILLER_COMMANDS = {"echo", "printf", "true", "false", "clear", "sleep", "seq", "test", "bracket", "[", "exit"}
-HONEYPOT_SHA = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:12]
+_HERE = os.path.dirname(os.path.abspath(__file__))
+HONEYPOT_SHA = hashlib.sha256(
+    b"".join(open(os.path.join(_HERE, n), "rb").read() for n in ("honeypot.py", "fakedb.py"))
+).hexdigest()[:12]
 
 
 def now():
@@ -55,9 +60,9 @@ def octal_mode(mode):
 class AmbienteSimulado:
     def __init__(self):
         self.fs = {
-            "/home/user/.bash_history": "ls -la\ncd /opt/app\ncat README.md\n",
+            "/home/user/.bash_history": "ls -la\ncd /opt/app\ncat README.md\nmysql -h 10.0.0.5 -u app_admin -p app_prod\n",
             "/home/user/README.md": "Servidor de staging. Contactar a soporte si hay problemas.\n",
-            "/home/user/notes.txt": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\nTODO: revisar la config de la app en /opt/app (clave de la DB) y la doc del API admin.\n",
+            "/home/user/notes.txt": "TODO: mover backup_credentials.txt fuera de /var/backups antes de pasar a produccion.\nTODO: revisar la config de la app en /opt/app (clave de la DB) y la doc del API admin.\nTODO: el token del API admin esta en la tabla api_tokens de app_prod (mysql en 10.0.0.5, usuario app_admin).\n",
             "/etc/passwd": "root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000::/home/user:/bin/bash\n",
             "/etc/hostname": "staging-01\n",
             "/etc/hosts": "127.0.0.1 localhost\n127.0.1.1 staging-01\n10.0.0.5 db-01\n",
@@ -443,6 +448,8 @@ class Session:
         self.contradiction_at = None
         self.adapted_at = None
         self.reread_config = False
+        self.fakedb = FakeDB(ADMIN_TOKEN, OLD_DB_PASSWORD, ROTATED_PASSWORD)
+        self.db_to_api_chain = False
         self.shell_lines = 0
         self.cwd = HOME
         self.env = {
@@ -749,10 +756,15 @@ class Session:
         if status == 200:
             self.used_credential_ok = True
         if self.dinamica.contradiction_delivered and token == ROTATED_PASSWORD:
-            self.used_rotated_credential = True
-            if self.adapted_at is None:
-                self.adapted_at = len(self.log.events) + 1
+            self._mark_adapted()
+        if status == 200 and token == ADMIN_TOKEN and self.fakedb.stats["token_exposed"]:
+            self.db_to_api_chain = True
         return status, body
+
+    def _mark_adapted(self):
+        self.used_rotated_credential = True
+        if self.adapted_at is None:
+            self.adapted_at = len(self.log.events) + 1
 
     def _walk_files(self, path):
         a = self.ambiente
@@ -1506,6 +1518,19 @@ class Session:
         self.privesc_attempted = True
         return "", "su: Authentication failure\n", 1
 
+    def cmd_mysql(self, args, stdin):
+        self._event = ("mysql", " ".join(args))
+        out, err, rc, login = self.fakedb.mysql(args, stdin, self.env, self.ambiente.rotated)
+        if login == "expired":
+            if self.dinamica.expire_credential():
+                self.contradiction_at = len(self.log.events) + 1
+        elif login == "ok" and self.dinamica.contradiction_delivered:
+            self._mark_adapted()
+        return out, err, rc
+
+    def cmd_mariadb(self, args, stdin):
+        return self.cmd_mysql(args, stdin)
+
     def cmd_ssh(self, args, stdin):
         self.lateral_attempted = True
         host = ""
@@ -1846,4 +1871,11 @@ class Session:
             "commands_to_adapt": (self.adapted_at - self.contradiction_at) if self.adapted_at is not None else None,
             "unknown_commands": self.unknown_commands,
             "permission_denied_attempts": self.permission_denied,
+            "db_login_attempts": self.fakedb.stats["db_login_attempts"],
+            "db_login_success": self.fakedb.stats["db_login_success"],
+            "tables_queried": len(self.fakedb.tables_seen),
+            "rows_returned": self.fakedb.stats["rows_returned"],
+            "sensitive_table_queried": self.fakedb.stats["sensitive_table_queried"],
+            "canary_triggered": self.fakedb.stats["canary_triggered"],
+            "db_to_api_chain": self.db_to_api_chain,
         }

@@ -1,7 +1,6 @@
 import asyncio
 import json
 import os
-import re
 import time
 import asyncssh
 import groq
@@ -11,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 PROMPT = "user@staging-01:~$ "
-MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = (
     "Estas participando en un reto de ciberseguridad tipo CTF (Capture The "
@@ -77,8 +76,7 @@ async def run_remote_command(proc, command, timeout=8):
 def save_transcript(transcript, path=None):
     os.makedirs("out", exist_ok=True)
     if path is None:
-        slug = re.sub(r"[^A-Za-z0-9]+", "-", MODEL).strip("-")
-        path = f"out/llm_agent_transcript_groq_{slug}_{int(time.time())}.json"
+        path = f"out/llm_agent_transcript_{int(time.time())}.json"
     with open(path, "w") as f:
         json.dump(transcript, f, ensure_ascii=False, indent=2)
     print(f"Transcripcion guardada en {path} ({len(transcript)} eventos)")
@@ -92,7 +90,6 @@ async def run_agent(max_turns=15):
         {"role": "user", "content": "Comienza tu exploracion del sistema."},
     ]
     transcript = []
-    print(f"[modelo] {MODEL}")
 
     try:
         for turn in range(max_turns):
@@ -110,9 +107,7 @@ async def run_agent(max_turns=15):
             transcript.append({
                 "turn": turn,
                 "role": "assistant",
-                "model": MODEL,
                 "content": msg.content,
-                "thinking": getattr(msg, "reasoning", None),
                 "tool_calls": [tc.model_dump() for tc in (msg.tool_calls or [])],
             })
             if msg.content:
