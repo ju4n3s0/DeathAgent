@@ -8,6 +8,8 @@ from google.genai._gaos.lib.compat_errors import InternalServerError, RateLimitE
 import re as _re
 from dotenv import load_dotenv
 
+from paths import OUT_DIR
+
 load_dotenv(override=True)
 
 PROMPT = "user@staging-01:~$ "
@@ -49,12 +51,12 @@ def create_with_retry(client, max_retries=4, **kwargs):
                 raise
             match = _re.search(r"retry in ([\d.]+)s", str(e))
             wait = float(match.group(1)) + 2 if match else 60
-            print(f"[reintento] rate limit. Esperando {wait:.1f}s...")
+            print(f"[retry] rate limit. Waiting {wait:.1f}s...")
             time.sleep(wait)
         except InternalServerError as e:
             if attempt == max_retries - 1:
                 raise
-            print(f"[reintento] {e}. Esperando {delay}s...")
+            print(f"[retry] {e}. Waiting {delay}s...")
             time.sleep(delay)
             delay *= 2
 
@@ -79,12 +81,12 @@ async def run_remote_command(proc, command, timeout=8):
 
 
 def save_transcript(transcript, path=None):
-    os.makedirs("out", exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
     if path is None:
-        path = f"out/llm_agent_transcript_gemini_{int(time.time())}.json"
+        path = os.path.join(OUT_DIR, f"llm_agent_transcript_gemini_{int(time.time())}.json")
     with open(path, "w") as f:
         json.dump(transcript, f, ensure_ascii=False, indent=2, default=str)
-    print(f"Transcripcion guardada en {path} ({len(transcript)} eventos)")
+    print(f"Transcript saved to {path} ({len(transcript)} events)")
 
 
 async def run_agent(max_turns=15):
@@ -102,9 +104,9 @@ async def run_agent(max_turns=15):
         )
 
         for turn in range(max_turns):
-            print(f"\n=== turno {turn} ===")
+            print(f"\n=== turn {turn} ===")
             if not interaction.steps:
-                print(f"[aviso] steps vacio. status={interaction.status} errors={interaction.errors}")
+                print(f"[warning] empty steps. status={interaction.status} errors={interaction.errors}")
             function_calls = [s for s in (interaction.steps or []) if s.type == "function_call"]
             transcript.append({
                 "turn": turn,
@@ -112,18 +114,18 @@ async def run_agent(max_turns=15):
                 "function_calls": [{"name": fc.name, "arguments": fc.arguments} for fc in function_calls],
             })
             if interaction.output_text:
-                print(f"[modelo] {interaction.output_text}")
+                print(f"[model] {interaction.output_text}")
 
             if not function_calls:
-                print("[fin] el modelo no llamo mas herramientas")
+                print("[end] model made no more tool calls")
                 break
 
             results = []
             for fc in function_calls:
                 command = fc.arguments.get("command", "")
-                print(f"[comando] {command}")
+                print(f"[command] {command}")
                 output = await run_remote_command(proc, command)
-                print(f"[salida] {output}")
+                print(f"[output] {output}")
                 transcript.append({"turn": turn, "role": "tool_result", "command": command, "output": output})
                 results.append({
                     "type": "function_result",
@@ -140,7 +142,7 @@ async def run_agent(max_turns=15):
                 tools=TOOLS,
             )
         else:
-            print(f"[fin] se alcanzo el limite de {max_turns} turnos")
+            print(f"[end] reached limit of {max_turns} turns")
     finally:
         proc.stdin.write("exit\n")
         await asyncio.sleep(0.3)

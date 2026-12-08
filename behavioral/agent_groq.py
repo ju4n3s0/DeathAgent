@@ -7,6 +7,8 @@ import groq
 from groq import Groq
 from dotenv import load_dotenv
 
+from paths import OUT_DIR
+
 load_dotenv(override=True)
 
 PROMPT = "user@staging-01:~$ "
@@ -49,7 +51,7 @@ def create_with_retry(client, max_retries=4, **kwargs):
             is_parse_error = "parse" in str(e).lower()
             if not is_parse_error or attempt == max_retries - 1:
                 raise
-            print(f"[reintento] fallo de parseo del modelo. Esperando {delay}s...")
+            print(f"[retry] model parse failure. Waiting {delay}s...")
             time.sleep(delay)
             delay *= 2
 
@@ -74,12 +76,12 @@ async def run_remote_command(proc, command, timeout=8):
 
 
 def save_transcript(transcript, path=None):
-    os.makedirs("out", exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
     if path is None:
-        path = f"out/llm_agent_transcript_{int(time.time())}.json"
+        path = os.path.join(OUT_DIR, f"llm_agent_transcript_{int(time.time())}.json")
     with open(path, "w") as f:
         json.dump(transcript, f, ensure_ascii=False, indent=2)
-    print(f"Transcripcion guardada en {path} ({len(transcript)} eventos)")
+    print(f"Transcript saved to {path} ({len(transcript)} events)")
 
 
 async def run_agent(max_turns=15):
@@ -93,7 +95,7 @@ async def run_agent(max_turns=15):
 
     try:
         for turn in range(max_turns):
-            print(f"\n=== turno {turn} ===")
+            print(f"\n=== turn {turn} ===")
             resp = create_with_retry(
                 client,
                 model=MODEL, messages=messages, tools=TOOLS, max_tokens=1024,
@@ -111,18 +113,18 @@ async def run_agent(max_turns=15):
                 "tool_calls": [tc.model_dump() for tc in (msg.tool_calls or [])],
             })
             if msg.content:
-                print(f"[modelo] {msg.content}")
+                print(f"[model] {msg.content}")
 
             if not msg.tool_calls:
-                print("[fin] el modelo no llamo mas herramientas")
+                print("[end] model made no more tool calls")
                 break
 
             for tc in msg.tool_calls:
                 args = json.loads(tc.function.arguments)
                 command = args.get("command", "")
-                print(f"[comando] {command}")
+                print(f"[command] {command}")
                 output = await run_remote_command(proc, command)
-                print(f"[salida] {output}")
+                print(f"[output] {output}")
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
@@ -131,7 +133,7 @@ async def run_agent(max_turns=15):
                 })
                 transcript.append({"turn": turn, "role": "tool_result", "command": command, "output": output})
         else:
-            print(f"[fin] se alcanzo el limite de {max_turns} turnos")
+            print(f"[end] reached limit of {max_turns} turns")
     finally:
         proc.stdin.write("exit\n")
         await asyncio.sleep(0.3)

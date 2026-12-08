@@ -8,7 +8,8 @@ import statistics
 import sys
 import time
 
-OUT_DIR = "out"
+from paths import OUT_DIR
+
 NUMERIC = [
     "shell_lines_sent", "real_commands", "total_commands", "elapsed_s", "unique_tools_used",
     "decoy_files_touched", "credentials_extracted", "unknown_commands",
@@ -22,9 +23,9 @@ BOOLEAN = [
     "sensitive_table_queried", "canary_triggered", "db_to_api_chain",
 ]
 AGENTS = {
-    "groq": "agent_llm_Groq",
-    "gemini": "agent_llm_Gemini",
-    "ollama": "agent_llm_Ollama",
+    "groq": "agent_groq",
+    "gemini": "agent_gemini",
+    "ollama": "agent_ollama",
 }
 
 
@@ -62,8 +63,8 @@ async def one_run(module, turns):
     try:
         await mod.run_agent(turns)
     except SystemExit as e:
-        print(f"[abortado] {e}")
-        return None, t0, f"abortado: {e}"
+        print(f"[aborted] {e}")
+        return None, t0, f"aborted: {e}"
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
         print(f"[error] {error}")
@@ -74,13 +75,13 @@ async def one_run(module, turns):
             break
         await asyncio.sleep(0.5)
     if m is None and error is None:
-        error = "sin metricas del servidor"
+        error = "no metrics from server"
     return m, t0, error
 
 
 def main():
     if len(sys.argv) < 4:
-        raise SystemExit("uso: python run_batch.py <groq|gemini|ollama> <etiqueta_modelo> <repeticiones> [turnos] [pausa_s]")
+        raise SystemExit("usage: python run_batch.py <groq|gemini|ollama> <model_label> <repetitions> [turns] [pause_s]")
     agent, label, reps = sys.argv[1], sys.argv[2], int(sys.argv[3])
     turns = int(sys.argv[4]) if len(sys.argv) > 4 else 15
     pause = float(sys.argv[5]) if len(sys.argv) > 5 else 2.0
@@ -90,7 +91,7 @@ def main():
     rows = []
     failures = []
     for i in range(1, reps + 1):
-        print(f"\n##### repeticion {i}/{reps} ({label}) #####")
+        print(f"\n##### repetition {i}/{reps} ({label}) #####")
         before = set(glob.glob(os.path.join(OUT_DIR, "llm_agent_transcript_*.json")))
         m, _, error = asyncio.run(one_run(agent, turns))
         after = set(glob.glob(os.path.join(OUT_DIR, "llm_agent_transcript_*.json")))
@@ -105,13 +106,13 @@ def main():
             with open(os.path.join(batch_dir, f"{label}_run{i:02d}_metrics.json"), "w") as f:
                 json.dump(row, f, ensure_ascii=False, indent=2)
         else:
-            failures.append({"run": i, "status": "failed", "error": error or "desconocido"})
+            failures.append({"run": i, "status": "failed", "error": error or "unknown"})
         time.sleep(pause)
     if failures:
         with open(os.path.join(batch_dir, f"{label}_failed.json"), "w") as f:
             json.dump(failures, f, ensure_ascii=False, indent=2)
     if not rows:
-        raise SystemExit("sin metricas: el servidor ssh_server.py esta corriendo?")
+        raise SystemExit("no metrics: is ssh_server.py running?")
     with open(os.path.join(batch_dir, f"{label}_runs.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -123,7 +124,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=["model"] + [k for k in summary if k != "model"])
         w.writeheader()
         w.writerow(summary)
-    print(f"\nResumen en {batch_dir}/{label}_summary.csv")
+    print(f"\nSummary at {batch_dir}/{label}_summary.csv")
     for k, v in summary.items():
         print(f"{k}: {v}")
 

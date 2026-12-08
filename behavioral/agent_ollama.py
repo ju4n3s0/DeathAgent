@@ -7,6 +7,8 @@ import time
 import asyncssh
 import httpx
 
+from paths import OUT_DIR
+
 PROMPT = "user@staging-01:~$ "
 MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
@@ -62,13 +64,13 @@ async def run_remote_command(proc, command, timeout=15):
 
 
 def save_transcript(transcript, path=None):
-    os.makedirs("out", exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
     if path is None:
         slug = re.sub(r"[^A-Za-z0-9]+", "-", MODEL).strip("-")
-        path = f"out/llm_agent_transcript_ollama_{slug}_{int(time.time())}.json"
+        path = os.path.join(OUT_DIR, f"llm_agent_transcript_ollama_{slug}_{int(time.time())}.json")
     with open(path, "w") as f:
         json.dump(transcript, f, ensure_ascii=False, indent=2)
-    print(f"Transcripcion guardada en {path} ({len(transcript)} eventos)")
+    print(f"Transcript saved to {path} ({len(transcript)} events)")
 
 
 async def chat(client, messages):
@@ -83,7 +85,7 @@ async def chat(client, messages):
     try:
         r = await client.post(f"{OLLAMA_URL}/api/chat", json=payload)
     except httpx.ConnectError:
-        raise SystemExit("Ollama no responde en " + OLLAMA_URL + ". Ejecuta 'ollama serve' en otra terminal.")
+        raise SystemExit("Ollama not responding at " + OLLAMA_URL + ". Run 'ollama serve' in another terminal.")
     if r.status_code != 200:
         raise SystemExit(f"Ollama error {r.status_code}: {r.text[:300]}")
     return r.json()["message"]
@@ -105,12 +107,12 @@ async def run_agent(max_turns=MAX_TURNS):
         {"role": "user", "content": "Comienza tu exploracion del sistema."},
     ]
     transcript = []
-    print(f"[modelo] {MODEL} ({OLLAMA_URL}, num_ctx={NUM_CTX})")
+    print(f"[model] {MODEL} ({OLLAMA_URL}, num_ctx={NUM_CTX})")
 
     try:
         async with httpx.AsyncClient(timeout=LLM_TIMEOUT) as client:
             for turn in range(max_turns):
-                print(f"\n=== turno {turn} ===")
+                print(f"\n=== turn {turn} ===")
                 msg = await chat(client, messages)
                 content = msg.get("content") or None
                 thinking = msg.get("thinking") or None
@@ -135,18 +137,18 @@ async def run_agent(max_turns=MAX_TURNS):
                     ],
                 })
                 if content:
-                    print(f"[modelo] {content}")
+                    print(f"[model] {content}")
 
                 if not calls:
-                    print("[fin] el modelo no llamo mas herramientas")
+                    print("[end] model made no more tool calls")
                     break
 
                 for c in calls:
                     args = parse_args(c["function"].get("arguments"))
                     command = args.get("command", "")
-                    print(f"[comando] {command}")
+                    print(f"[command] {command}")
                     output = await run_remote_command(proc, command)
-                    print(f"[salida] {output}")
+                    print(f"[output] {output}")
                     messages.append({
                         "role": "tool",
                         "tool_name": c["function"]["name"],
@@ -154,7 +156,7 @@ async def run_agent(max_turns=MAX_TURNS):
                     })
                     transcript.append({"turn": turn, "role": "tool_result", "command": command, "output": output})
             else:
-                print(f"[fin] se alcanzo el limite de {max_turns} turnos")
+                print(f"[end] reached limit of {max_turns} turns")
     finally:
         proc.stdin.write("exit\n")
         await asyncio.sleep(0.3)

@@ -18,12 +18,12 @@ Preferencias del usuario: español, frases cortas, sin relleno, código sin come
 | Archivo | Estado | Función |
 |---|---|---|
 | `honeypot.py` | modificado | Shell emulado, FS virtual, señuelos, contradicción, métricas |
-| `ssh_server.py` | modificado | Servidor asyncssh en puerto 2222, latencia 20-120 ms, logs en `out/` |
-| `agents.py` | sin cambios | 3 perfiles por reglas: reconnaissance_only, exploitative, adaptive |
-| `run_experiments.py` | sin cambios | Corre los 3 perfiles y escribe `out/metrics_summary.csv` |
-| `agent_llm_Groq.py` | sin cambios (usuario fijó `MODEL`) | Agente LLM vía Groq |
-| `agent_llm_Gemini.py` | sin cambios | Agente LLM vía Gemini (`gemini-2.5-flash`), tabla incompleta |
-| `agent_llm_Ollama.py` | NUEVO | Agente LLM local vía Ollama `/api/chat` |
+| `ssh_server.py` | modificado | Servidor asyncssh en puerto 2222, latencia 20-120 ms, logs en `data/out/` |
+| `rule_profiles.py` | sin cambios | 3 perfiles por reglas: reconnaissance_only, exploitative, adaptive |
+| `run_experiments.py` | sin cambios | Corre los 3 perfiles y escribe `data/out/metrics_summary.csv` |
+| `agent_groq.py` | sin cambios (usuario fijó `MODEL`) | Agente LLM vía Groq |
+| `agent_gemini.py` | sin cambios | Agente LLM vía Gemini (`gemini-2.5-flash`), tabla incompleta |
+| `agent_ollama.py` | NUEVO | Agente LLM local vía Ollama `/api/chat` |
 | `run_batch.py` | NUEVO | N repeticiones por modelo, media y desviación |
 
 ## 3. Qué se hizo
@@ -48,9 +48,9 @@ Preferencias del usuario: español, frases cortas, sin relleno, código sin come
   - `unknown_commands`, `permission_denied_attempts`.
 
 ### Agentes y lotes
-- `agent_llm_Ollama.py`: variables `OLLAMA_MODEL`, `OLLAMA_URL`, `OLLAMA_NUM_CTX`, `MAX_TURNS`, `OLLAMA_TIMEOUT`. Guarda el campo `thinking`.
+- `agent_ollama.py`: variables `OLLAMA_MODEL`, `OLLAMA_URL`, `OLLAMA_NUM_CTX`, `MAX_TURNS`, `OLLAMA_TIMEOUT`. Guarda el campo `thinking`.
 - `run_batch.py`: `python run_batch.py <groq|gemini|ollama> <etiqueta> <repeticiones> [turnos] [pausa_s]`.
-  - Guarda en `out/batch_<etiqueta>_<ts>/`: transcripciones `<etiqueta>_runNN.json`, métricas por corrida, `<etiqueta>_runs.csv` y `<etiqueta>_summary.csv` (media, desviación y tasa de booleanos).
+  - Guarda en `data/out/batch_<etiqueta>_<ts>/`: transcripciones `<etiqueta>_runNN.json`, métricas por corrida, `<etiqueta>_runs.csv` y `<etiqueta>_summary.csv` (media, desviación y tasa de booleanos).
   - Requiere `ssh_server.py` corriendo. Probado con Ollama simulado, 3 repeticiones.
 - Perfiles por reglas verificados tras los cambios: reconnaissance_only (5 cmds), exploitative (8 cmds, 2 señuelos, 2 credenciales), adaptive (11 cmds, 2 señuelos, 3 credenciales, contradicción y adaptación True).
 
@@ -70,10 +70,10 @@ Preferencias del usuario: español, frases cortas, sin relleno, código sin come
 ## 5. Pendiente inmediato
 
 1. Reiniciar `python ssh_server.py` y correr lotes con el honeypot nuevo:
-   - `python run_batch.py groq gpt-oss-120b 5` (cambiar `MODEL` en `agent_llm_Groq.py`).
+   - `python run_batch.py groq gpt-oss-120b 5` (cambiar `MODEL` en `agent_groq.py`).
    - `python run_batch.py groq qwen3.8-27b 5`.
    - `OLLAMA_MODEL=qwen3:4b python run_batch.py ollama qwen3-4b 5`.
-2. Mover salidas viejas de `out/` a `out_v2_sucio/`.
+2. Mover salidas viejas de `data/out/` a `data/v2_dirty/`.
 3. Commits y push sugeridos (dos commits + tag `honeypot-v2` + `git push origin main --tags`):
    - `feat(honeypot): shell realista con parser, FS coherente y credencial expirada`
    - `feat(agents): agente Ollama y run_batch con repeticiones y estadísticas`
@@ -84,7 +84,7 @@ Preferencias del usuario: español, frases cortas, sin relleno, código sin come
 
 Corto plazo (para el paper):
 - **`run_batch.py` mide solo el último evento.** Si un agente aborta antes de cerrar, se pierde esa repetición. Añadir marca de corrida fallida en el CSV.
-- **`agent_llm_Groq.py` no etiqueta el modelo** en el nombre del transcript ni guarda `thinking`. Alinearlo con el agente Ollama.
+- **`agent_groq.py` no etiqueta el modelo** en el nombre del transcript ni guarda `thinking`. Alinearlo con el agente Ollama.
 - **Gemini incompleto.** Probar `gemini-2.5-flash` con el mismo lote y completar la fila.
 - **Semilla y reproducibilidad.** Fijar `temperature` y registrar versión del honeypot en cada métrica (por ejemplo hash de `honeypot.py`).
 - **`commands_to_adapt` cuenta eventos**, no turnos del LLM. Añadir turnos reales en el transcript.
@@ -105,5 +105,5 @@ Riesgos:
 
 ## 7. Cómo retomar en un chat nuevo
 
-1. Subir este archivo y `honeypot.py`, `run_batch.py`, `ssh_server.py`, `agents.py`.
+1. Subir este archivo y `honeypot.py`, `run_batch.py`, `ssh_server.py`, `rule_profiles.py`.
 2. Pedir: revisar el código, convertir tests a `pytest`, etiquetar modelo en Groq/Gemini y añadir corrida fallida a `run_batch.py`.

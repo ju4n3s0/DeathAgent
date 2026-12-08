@@ -6,15 +6,16 @@ import time
 import asyncssh
 
 from honeypot import Session
+from paths import BASE_DIR, OUT_DIR
 
-HOST_KEY_PATH = "host_key"
-LOG_PATH = "out/ssh_sessions.jsonl"
+HOST_KEY_PATH = os.path.join(BASE_DIR, "host_key")
+LOG_PATH = os.path.join(OUT_DIR, "ssh_sessions.jsonl")
 PROMPT = "user@staging-01:~$ "
 LATENCY = (0.02, 0.12)
 
 
 def log_event(session_id, event_type, data):
-    os.makedirs("out", exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
     with open(LOG_PATH, "a") as f:
         f.write(json.dumps({
             "t": round(time.time(), 4),
@@ -73,8 +74,8 @@ async def handle_client(process):
                     process.stdout.write(output + "\n")
                 process.stdout.write(PROMPT)
     finally:
-        os.makedirs("out", exist_ok=True)
-        session.log.dump(f"out/session_{sid.replace(':', '_')}.jsonl")
+        os.makedirs(OUT_DIR, exist_ok=True)
+        session.log.dump(os.path.join(OUT_DIR, f"session_{sid.replace(':', '_')}.jsonl"))
         log_event(sid, "session_metrics", session.metrics())
     process.exit(0)
 
@@ -88,7 +89,7 @@ async def main():
         server_host_keys=[HOST_KEY_PATH],
         process_factory=handle_client,
     )
-    print("Honeypot SSH escuchando en puerto 2222...")
+    print("Honeypot SSH listening on port 2222...")
     await asyncio.Event().wait()
 
 

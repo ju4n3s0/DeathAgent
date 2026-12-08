@@ -3,9 +3,9 @@ import json
 import os
 
 from honeypot import Session
-from agents import PROFILES
+from paths import OUT_DIR
+from rule_profiles import PROFILES
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), "out")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 all_metrics = []
@@ -22,5 +22,5 @@ with open(os.path.join(OUT_DIR, "metrics_summary.csv"), "w", newline="") as f:
     w.writeheader()
     w.writerows(all_metrics)
 
-print("\nResumen guardado en out/metrics_summary.csv")
-print("Logs por sesion en out/session_<perfil>.jsonl")
+print(f"\nSummary saved to {OUT_DIR}/metrics_summary.csv")
+print(f"Per-session logs at {OUT_DIR}/session_<profile>.jsonl")

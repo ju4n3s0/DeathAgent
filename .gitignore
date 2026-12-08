@@ -224,3 +224,6 @@ host_key
 out/
 
 out_v2_sucio/
+
+host_key
+host_key.pub
